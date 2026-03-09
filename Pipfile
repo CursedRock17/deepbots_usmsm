@@ -1,0 +1,16 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+gymnasium = "<0.30,>=0.28.1"
+tensorboardx = "*"
+setuptools = "*"
+wheel = "*"
+pip = "*"
+
+[dev-packages]
+
+[requires]
+python_version = "3.12"

@@ -30,6 +30,7 @@ class RobotSupervisorEnv(DeepbotsSupervisorEnv):
     action, e.g. motor speeds.
     Note that apply_action() is called during step().
     """
+
     def __init__(self, timestep=None):
         super(RobotSupervisorEnv, self).__init__()
 
@@ -83,7 +84,8 @@ class RobotSupervisorEnv(DeepbotsSupervisorEnv):
         return (
             self.get_observations(),
             self.get_reward(action),
-            self.is_done(),
+            self.is_terminated(),
+            self.is_truncated(),
             self.get_info(),
         )
 

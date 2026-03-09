@@ -1,4 +1,4 @@
-import gym
+import gymnasium as gym
 from controller import Supervisor
 
 
@@ -43,7 +43,7 @@ class DeepbotsSupervisorEnv(Supervisor, gym.Env):
         """
         raise NotImplementedError
 
-    def reset(self):
+    def reset(self, **kwargs):
         """
         Used to reset the world to an initial state.
 
@@ -62,7 +62,7 @@ class DeepbotsSupervisorEnv(Supervisor, gym.Env):
         self.simulationReset()
         self.simulationResetPhysics()
         super(Supervisor, self).step(int(self.getBasicTimeStep()))
-        return self.get_default_observation()
+        return self.get_default_observation(), {}
 
     def get_default_observation(self):
         """
@@ -71,6 +71,22 @@ class DeepbotsSupervisorEnv(Supervisor, gym.Env):
         reset implementation above.
 
         :return: list-like, contains default agent observation
+        """
+        raise NotImplementedError
+
+    def is_terminated(self):
+        """
+        Determines if the episode can be ended early due to the state of the environment.
+
+        :returns: Bool determining the state of the episode
+        """
+        raise NotImplementedError
+
+    def is_truncated(self):
+        """
+        Determines if the episode can be ended early due to the state of the environment.
+
+        :returns: Bool determining the state of the episode
         """
         raise NotImplementedError
 
